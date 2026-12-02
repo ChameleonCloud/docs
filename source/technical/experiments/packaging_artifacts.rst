@@ -3,39 +3,108 @@
 Packaging shared artifacts
 ==========================
 
-You can publish new artifacts to Trovi either from your primary Jupyter server
-or by editing a previously-shared artifact. In the latter case, you are
-effectively creating a new "forked" artifact owned by you.
+You can contribute artifacts to Trovi in a variety of ways. First, consider the
+type of contribution you would like to make.
 
-When you've finished creating or making changes to an experiment, in the Jupyter
-interface, select the directory (not a single file) you wish to package. Then,
-click on the "Share" tab and select "Package as a new artifact". Your artifact
-is now packaged and uploaded to Chameleon file storage, and you'll be prompted
-to fill out descriptions about the artifact. Don't worry if you want to change
-this later---you will be able to :ref:`edit them on the Trovi portal or within
-Jupyter <trovi-edit>`.
+I have an existing experiment, and want to share it
+---------------------------------------------------
 
-Congratulations! Your artifact is now uploaded to Trovi---but to make it
-accessible to others you need to :ref:`adjust its sharing settings
-<trovi-sharing>`.
+If you have already run your experiment on Chameleon, see :ref:`trovi-upload`
+below.
 
-.. figure:: sharing_packaging.gif
-   :alt: Animation of packaging a new artifact from Jupyter.
-   :figclass: screenshot
+I want to contribute to an existing artifact
+--------------------------------------------
+
+If there is an existing Trovi artifact on GitHub, and you would like to
+contribute to it, we recommend following the typical GitHub workflow for
+contributing to a repository.
+
+* Fork the repository/artifact - When you fork a repository, you are making
+  your own personal copy of the files.
+* Make your changes - In your fork, edit the experiment files as needed.
+* Submit a pull request - On GitHub, you can open a pull request to contribute
+  your changes
+
+Instead of contributing to the original artifact, you can also upload your new
+GitHub repository as your own artifact, by following the steps for
+:ref:`trovi-upload`. Make sure to credit the original author if this is the
+case.
+
+I want to start a new experiment
+--------------------------------
+
+To start a new experiment on Chameleon, we first recommend finding one that is
+similar to yours. If there isn't one that matches, try to find one that has a
+similar experimental topology. Similar to contributing to an existing artifact,
+fork this experiment and make edits. You can combine snippets and code from
+multiple artifacts if needed.
+
+To test your experiment, see our documentation for :ref:`testbed interfaces
+<gui>`. Or, you can upload your experiment as a private artifact, and iterate
+through Trovi.
+
+.. _trovi-upload:
+
+Uploading to Trovi
+------------------
+
+To upload a Trovi artifact, select "Create" in the nav bar.
+
+For now, we will assume you haven't configured a ``trovi.json`` file with the
+metadata details of your experiment.
+
+First, we'll set up the content of your experiment if you already have it
+public on GitHub. If not, continue to the next step and you can add content
+later. Start with entering the GitHub repository URL in the first field under
+step 1. Here, you can pin your content to a git branch or tag, or use the
+default "HEAD", which will pick the current latest commit.
+
+Next, select how the artifact is run under "How users launch it."
+
+* By default, when someone launches your artifact, it will be loaded into a
+  small JupyterLab server, which lets you orchestrate resources.
+* Alternatively, you can swap the launch option to "Chameleon bare metal,"
+  which will instead load your artifact content into a freshly provisioned bare
+  metal node. Users can access this over SSH. You can provide default values for
+  how this node should be set up by specifying the site, node type, and OS
+  image. You can configure multiple launch options if your artifact works with
+  multiple configurations.
+
+Next, specify the metadata details for your experiment. The title and short
+description will appear in the artifact list, while the long description will
+be displayed when a user views your artifact details. Select tags that match
+your experiment, and whether the artifact should be public or private. Enter
+yourself as an artifact author. If your experiment is based on someone else's
+artifact, you can credit them in the author field as well.
+
+Once you click "Create artifact" you'll be redirected to the detail page for
+the newly created artifact. From here, you can edit any of the artifact details
+from above.
+
+Importing from ``trovi.json``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A ``trovi.json`` file is an RO-crate file that contains an artifact's metadata,
+allowing Trovi to automatically import this data from GitHub, meaning the only
+step required to create a trovi artifact is to paste your repository URL.
+
+To create a ``trovi.json`` file, you can either use the `Trovi CLI
+<https://github.com/chameleonCloud/troviclient>`_, or fill in the metadata using
+the artifact create form as normal. Once you create your artifact, from the
+edit page, you can export a ``trovi.json`` file. Add this file to the root
+directory of your GitHub repository in order to register it. When creating
+subsequent versions of your artifact, you can choose "Sync from GitHub" to
+update metadata from this file.
 
 .. _trovi-new-version:
 
-Saving new versions
--------------------
+Updating artifact content
+-------------------------
 
-If you make changes to your artifact, you can submit an updated version. Within
-Jupyter, you navigate to the "Sharing" tab, but this time you click "Create new
-artifact version". The different versions are viewable on the Trovi portal
-after clicking on the artifact.
-
-.. figure:: sharing_new_version.gif
-   :alt: Animation of uploading a new artifact version from Jupyter.
-   :figclass: screenshot
+From the artifact edit page, you can click the "New Version" button to update
+your artifact's contents. From here, you can once again import from GitHub and
+edit launch options. Alternatively you can instead create a version from a disk
+image or heat template by selecting the corresponding tab.
 
 .. _trovi-edit:
 
@@ -43,7 +112,7 @@ Editing artifacts
 -----------------
 
 You can edit an artifact's metadata, including its title, description, and list
-of authors at any time via the Jupyter interface. To delete single artifact
+of authors at any time. To delete single artifact
 versions, click the "trashcan" icon next to it in the edit view. To delete the
 entire artifact, click the red "Delete All" button.
 
@@ -55,17 +124,6 @@ entire artifact, click the red "Delete All" button.
    :figclass: screenshot
 
 This edit view is also available from Trovi via the "Edit" button.
-
-.. _create-git-version:
-
-Creating a version from Git
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Under an artifact's edit settings, you will also see a button for creating a
-new version from Git. This will allow you to enter a Git URL, the same one used
-to clone your repository, and also a reference (lease as HEAD for the latest
-commit). When a user launches your artifact, their notebook will checkout the
-specified commit.
 
 Editing related artifacts
 ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -201,29 +259,6 @@ paper. The artifacts shared on Zenodo also appear on Trovi.
    retained by default, and other options for extending their lifespan, see
    the Tips and Tricks post `Extending Your Research Artifacts' Lifespan
    <https://blog.chameleoncloud.org/posts/extending-your-research-artifacts-lifespan/>`_.
-
-Importing an artifact
----------------------
-
-Instead of creating an artifact inside Jupyterhub, you can package an existing
-Git repository into an artifact. When a user launches the artifact, the
-contents of the repository will be added to a Jupyter notebook.
-
-To create an artifact, click "Import Artifact" on the sidebar of Trovi. You are
-first asked for the artifact's metadata. At the bottom of the form, there is
-a button for "Import from Git." After clicking this, you will need to enter a
-git remote URL, and choose which commit to tie the version to.
-
-To update the artifact, you must create a :ref:`new version <create-git-version>`.
-This ensures that a given version of your artifact always has the same contents.
-
-.. tip::
-   You can also generate the artifact's metadata ahead of time from the
-   command line using the ``troviclient`` tool, which produces a
-   ``trovi.json`` file to commit alongside your repository. See the Tips and
-   Tricks post `Importing GitHub Repositories to Trovi: A Step-by-Step Guide
-   <https://blog.chameleoncloud.org/posts/importing-github-repositories-to-trovi-a-step-by-step-guide/>`_
-   for a walkthrough.
 
 Exporting via git
 -----------------
