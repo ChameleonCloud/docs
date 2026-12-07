@@ -9,8 +9,8 @@ FPGAs
    
    While these updates are in progress, users can **continue accessing** our existing **Xilinx FPGA resources** **using documentation below**. Our team is working on implementing improved workflows to streamline current FPGA development and deployment processes. These enhancements will provide more efficient ways to utilize this hardware.
 
-   **If you have ideas or suggestions regarding the use of FPGAs on Chameleon, please reach out to us at**
-   contact@chameleoncloud.org.
+   **If you have ideas or suggestions regarding the use of FPGAs on Chameleon, please reach out to us**
+   via the |Help Desk|.
    
    We will provide additional updates as new features and hardware become available. Stay connected with our platform for the latest announcements.
 

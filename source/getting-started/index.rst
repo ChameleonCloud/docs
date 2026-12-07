@@ -547,4 +547,4 @@ you're ready to start running experiments on Chameleon.
   recorded walkthroughs.
 
 If you have questions, :ref:`see our documentation on getting help <help>`.
-For feedback on this guide, reach out at contact@chameleoncloud.org.
+For feedback on this guide, reach out via the |Help Desk|.
