@@ -1,6 +1,6 @@
 .. _`service hours`: https://chameleoncloud.org/learn/frequently-asked-questions/#toc-what-are-the-units-of-an-allocation-and-how-am-i-charged-
 
-.. _`Hardware Discovery`: https://chameleoncloud.org/hardware/
+.. _`Resource Discovery`: https://discover.chameleoncloud.org
 
 .. _globus: https://www.globus.org/
 
@@ -13,8 +13,6 @@
 .. _`Projects Dashboard`: https://chameleoncloud.org/user/projects/
 
 .. _python-chi: https://python-chi.readthedocs.io/en/latest/
-
-.. _`GPU v100`: https://chameleoncloud.org/hardware/node/sites/uc/clusters/chameleon/nodes/24401231-4587-4377-a5ff-cc8b51ab99ac/
 
 .. _`Bare Metal Experiment Pattern`: https://trovi.chameleoncloud.org/dashboard/artifacts/370ce99a-3e03-43e9-83e3-b61fd9692dc0
 
@@ -54,7 +52,7 @@ continuing.
 
 At the end of this tutorial, you'll have learned how to:
 
-- Find resources using the `Hardware Discovery`_ page and check lease
+- Find resources using the `Resource Discovery`_ page and check lease
   availability via the :ref:`Resource Calendars <the-lease-calendars>`
 - Make :doc:`advanced reservations<../technical/reservations/index>` for
   Chameleon resources
@@ -96,20 +94,21 @@ Pick your hardware
 
 .. raw:: html
 
-   <a href="https://chameleoncloud.org/hardware/" class="portal-btn" target="_blank">Open Hardware Discovery →</a>
+   <a href="https://discover.chameleoncloud.org" class="portal-btn" target="_blank">Open Resource Discovery →</a>
 
-We'll start at the `Hardware Discovery`_ page on the Chameleon Portal, where
-you can filter our bare metal nodes across all CHI sites using dozens of fields
-(including GPU configuration, memory, RAM, CPUs, etc.). You can also view
+We'll start at the `Resource Discovery`_ page, where you can filter our bare
+metal nodes across all CHI sites using dozens of fields (including GPU
+configuration, memory, RAM, CPUs, etc.). You can also view
 detailed specifications for each node, including CPU, memory, storage, and
 networking.
 
 We have our hardware pre-selected for this guide, so we'll skip
-most of the hardware discovery details for now. See
+most of the resource discovery details for now. See
 :doc:`../technical/discovery/index` for a full walkthrough of the discovery
 tools.
 
-.. image:: ../_static/imgs/getting_started/hardware-discovery.png
+.. image:: ../technical/discovery/new-resource-discovery.png
+   :alt: The Chameleon Resource Discovery page
 
 .. important::
    Chameleon resources are available *per site*, which means you **must** select
@@ -121,15 +120,16 @@ tools.
    - **University of Chicago (UC)**: Chicago, IL — ``CHI@UC``
    - **National Center for Atmospheric Research (NCAR)**: Boulder, CO — ``CHI@NCAR``
 
-   For example, the `GPU v100`_ node is only available at |CHI@UC|. Always
-   confirm which site hosts your preferred hardware before making a reservation.
+   For example, the GPU v100 node is only available at |CHI@UC| (search for
+   ``v100`` on the `Resource Discovery`_ page to find it). Always confirm which
+   site hosts your preferred hardware before making a reservation.
 
 For this guide we'll use ``Compute Cascadelake R`` nodes, available at both
 |CHI@UC| and |CHI@TACC|. They're plentiful and typically reservable on demand,
 which makes them a good choice for a first experiment. You can follow the same
 steps below to get started with any bare metal hardware on Chameleon -- as a
 challenge, try following this guide with a different node that you find on the
-`Hardware Discovery`_ page.
+`Resource Discovery`_ page.
 
 My first reservation: reserving a node
 ---------------------------------------
@@ -536,7 +536,7 @@ you're ready to start running experiments on Chameleon.
   Python library inside a Jupyter Notebook — no GUI required. Prefer the
   command line? See the :doc:`CLI guide <../technical/cli/index>` for
   scripting and automation via the OpenStack client.
-- **Explore more hardware**: Browse `Hardware Discovery`_ and the :doc:`reservations guide
+- **Explore more hardware**: Browse `Resource Discovery`_ and the :doc:`reservations guide
   <../technical/reservations/index>` to learn about advanced reservation
   options.
 - **Browse experiment templates**: Check out `tutorials on Trovi

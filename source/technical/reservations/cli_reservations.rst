@@ -215,37 +215,17 @@ a letter specifying the time unit. ``w`` is for weeks, ``d`` is for days and
 Chameleon node types
 --------------------
 
-The following node types are reservable on Chameleon.
+The node types you can reserve are listed on the `Resource Discovery
+<https://discover.chameleoncloud.org>`_ page. Each node card shows its node type
+name, which you pass to ``resource_properties``:
 
-+--------------------------+------------------------------------------------------------------------------+
-| Node Type                | ``resource_properties='["=", "$node_type", "<Chameleon node type name>"]'``  |
-+--------------------------+------------------------------------------------------------------------------+
-| Skylake compute nodes    | ``compute_skylake``                                                          |
-+--------------------------+------------------------------------------------------------------------------+
-| Storage nodes            | ``storage``                                                                  |
-+--------------------------+------------------------------------------------------------------------------+
-| Haswell Infiniband nodes | ``compute_haswell_ib``                                                       |
-+--------------------------+------------------------------------------------------------------------------+
-| Storage Hierarchy nodes  | ``storage_hierarchy``                                                        |
-+--------------------------+------------------------------------------------------------------------------+
-| NVIDIA K80 nodes         | ``gpu_k80``                                                                  |
-+--------------------------+------------------------------------------------------------------------------+
-| NVIDIA M40 nodes         | ``gpu_m40``                                                                  |
-+--------------------------+------------------------------------------------------------------------------+
-| NVIDIA P100 nodes        | ``gpu_p100``                                                                 |
-+--------------------------+------------------------------------------------------------------------------+
-| NVIDIA P100 NVLink nodes | ``gpu_p100_nvlink``                                                          |
-+--------------------------+------------------------------------------------------------------------------+
-| NVIDIA RTX 6000 nodes    | ``gpu_rtx_6000``                                                             |
-+--------------------------+------------------------------------------------------------------------------+
-| FPGA nodes               | ``fpga``                                                                     |
-+--------------------------+------------------------------------------------------------------------------+
-| Low power Xeon nodes     | ``lowpower_xeon``                                                            |
-+--------------------------+------------------------------------------------------------------------------+
-| Atom nodes               | ``atom``                                                                     |
-+--------------------------+------------------------------------------------------------------------------+
-| ARM64 nodes              | ``arm64``                                                                    |
-+--------------------------+------------------------------------------------------------------------------+
+.. code-block:: bash
+
+   resource_properties='["=", "$node_type", "<node type name>"]'
+
+The page's **Reserve Node** tab also generates a ready-to-use ``openstack
+reservation lease create`` command for any node or node type. See
+:ref:`resource-discovery` for a full walkthrough.
 
 .. _reservation-cli-vlan:
 

@@ -2,7 +2,7 @@
 
 .. _Chameleon: https://chameleoncloud.org/
 
-.. _`Hardware Discovery`: https://chameleoncloud.org/hardware/
+.. _`Resource Discovery`: https://discover.chameleoncloud.org
 
 .. _`Bare Metal Experiment Pattern`: https://trovi.chameleoncloud.org/dashboard/artifacts/50692573-4094-466c-b4fe-0ed3471f8993
 
@@ -198,7 +198,7 @@ to that project. You can call these again at any point to switch context.
 **Discover Hardware**
 
 python-chi_ now supports hardware discovery via the ``chi.hardware`` module,
-mirroring what you can do on the `Hardware Discovery`_ web page. This is
+mirroring what you can do on the `Resource Discovery`_ web page. This is
 useful for finding available nodes and checking when specific hardware is free
 before committing to a reservation.
 
