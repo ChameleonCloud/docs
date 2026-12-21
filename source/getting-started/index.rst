@@ -161,7 +161,7 @@ you may want to reserve a specific node or specific type of node that is hard to
 on demand. In this case, you should set the sidebar to **Any availability** and click
 the **Reservation Calendar** tab just below **Availability of filtered nodes**. This
 changes your view to see when each node is available. Other user's reservations show
-up as red bars. You can plan around this reservation schedule and reserve a node ahead
+up as colored bars. You can plan around this reservation schedule and reserve a node ahead
 of time so you will have it when you need. This typically matters most when you
 need a specific node or a node with popular hardware (like a GPU).
 
