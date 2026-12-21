@@ -1,6 +1,6 @@
 .. _`service hours`: https://chameleoncloud.org/learn/frequently-asked-questions/#toc-what-are-the-units-of-an-allocation-and-how-am-i-charged-
 
-.. _`Hardware Discovery`: https://chameleoncloud.org/hardware/
+.. _`Resource Discovery`: https://discover.chameleoncloud.org/
 
 .. _globus: https://www.globus.org/
 
@@ -13,8 +13,6 @@
 .. _`Projects Dashboard`: https://chameleoncloud.org/user/projects/
 
 .. _python-chi: https://python-chi.readthedocs.io/en/latest/
-
-.. _`GPU v100`: https://chameleoncloud.org/hardware/node/sites/uc/clusters/chameleon/nodes/24401231-4587-4377-a5ff-cc8b51ab99ac/
 
 .. _`Bare Metal Experiment Pattern`: https://trovi.chameleoncloud.org/dashboard/artifacts/370ce99a-3e03-43e9-83e3-b61fd9692dc0
 
@@ -54,8 +52,8 @@ continuing.
 
 At the end of this tutorial, you'll have learned how to:
 
-- Find resources using the `Hardware Discovery`_ page and check lease
-  availability via the :ref:`Resource Calendars <the-lease-calendars>`
+- Find hardware and check when it's available using the `Resource Discovery`_
+  page
 - Make :doc:`advanced reservations<../technical/reservations/index>` for
   Chameleon resources
 - Configure, launch, and connect to an instance running on a bare metal server
@@ -80,7 +78,7 @@ orchestration.
    **Bare metal** instances are physical servers that you have exclusive access to
    during your reservation. This is different from virtualized clouds, where
    multiple users share the same physical hardware through virtualization
-   technologies. Chameleon's bare metal approach provides users with direct access     
+   technologies. Chameleon's bare metal approach provides users with direct access
    to the underlying hardware, allowing for greater customization, performance, and power monitoring.
    Chameleon offers bare metal reservations at |CHI@TACC| (Austin, TX), |CHI@UC| (Chicago, IL), and
    |CHI@NCAR| (Boulder, CO).
@@ -96,20 +94,18 @@ Pick your hardware
 
 .. raw:: html
 
-   <a href="https://chameleoncloud.org/hardware/" class="portal-btn" target="_blank">Open Hardware Discovery →</a>
+   <a href="https://discover.chameleoncloud.org/" class="portal-btn" target="_blank">Open Resource Discovery →</a>
 
-We'll start at the `Hardware Discovery`_ page on the Chameleon Portal, where
-you can filter our bare metal nodes across all CHI sites using dozens of fields
-(including GPU configuration, memory, RAM, CPUs, etc.). You can also view
-detailed specifications for each node, including CPU, memory, storage, and
-networking.
+We'll start on the `Resource Discovery`_ page, which lists every bare metal
+node and virtual machine flavor across all Chameleon sites. You can use this page to
+explore the nodes we have available, including filtering by and viewing each node's
+full specifications. Once you have a node that meets your needs, you can open a
+reservation for it.
 
-We have our hardware pre-selected for this guide, so we'll skip
-most of the hardware discovery details for now. See
-:doc:`../technical/discovery/index` for a full walkthrough of the discovery
-tools.
-
-.. image:: ../_static/imgs/getting_started/hardware-discovery.png
+This guide uses a subset of these features. See our :doc:`Resource
+Discovery documentation <../technical/discovery/index>` for a detailed
+guide of our reservation cart, generated OpenStack/python-chi commands,
+and VM flavors.
 
 .. important::
    Chameleon resources are available *per site*, which means you **must** select
@@ -121,54 +117,114 @@ tools.
    - **University of Chicago (UC)**: Chicago, IL — ``CHI@UC``
    - **National Center for Atmospheric Research (NCAR)**: Boulder, CO — ``CHI@NCAR``
 
-   For example, the `GPU v100`_ node is only available at |CHI@UC|. Always
-   confirm which site hosts your preferred hardware before making a reservation.
+   By default, Resource Discovery shows all sites side by side, but each reservation is
+   made at a single site. For example, ``gpu_v100`` nodes are only available
+   at |CHI@UC|. Each node card in Resource Discovery shows the node's site so you can see it
+   before you make a reservation.
 
-For this guide we'll use ``Compute Cascadelake R`` nodes, available at both
+For this guide we'll use ``compute_cascadelake_r`` nodes, available at both
 |CHI@UC| and |CHI@TACC|. They're plentiful and typically reservable on demand,
 which makes them a good choice for a first experiment. You can follow the same
 steps below to get started with any bare metal hardware on Chameleon -- as a
 challenge, try following this guide with a different node that you find on the
-`Hardware Discovery`_ page.
+`Resource Discovery`_ page.
+
+Step 1: find your node type
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Type ``compute_cascadelake_r`` into the top search bar on the page. The search
+is flexible: it matches node types, sites, GPU models, architectures and more.
+If you want to specific filter look at the sidebar on the left side of the page.
+This sidebar has lots of filters you can explore to narrow down to a specific
+node.
+
+Step 2: check availability
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use the sidebar to adjust the top **Availability** dropdown. Set it to
+**Available starting now** and set **for at least** to **1 day**. Now
+your search only shows nodes that you can reserve right now for at least one
+day which is perfect for an on demand reservation
+
+.. figure:: ../_static/imgs/getting_started/resource-discovery-filter.png
+   :alt: Resource Discovery filtered to compute_cascadelake_r nodes available now for at least one day
+   :align: center
+
+   ``compute_cascadelake_r`` nodes that are available now for at least one day
+
+Refer to the **Availability of Filtered Nodes** panel for a summary of the results
+of each site. Each node type has an individual bubble that shows how many of
+that node is currently available.
+
+For this case, we are making a reservation that starts right away. But in the future,
+you may want to reserve a specific node or specific type of node that is hard to get
+on demand. In this case, you should set the sidebar to **Any availability** and click
+the **Reservation Calendar** tab just below **Availability of filtered nodes**. This
+changes your view to see when each node is available. Other user's reservations show
+up as colored bars. You can plan around this reservation schedule and reserve a node ahead
+of time so you will have it when you need. This typically matters most when you
+need a specific node or a node with popular hardware (like a GPU).
+
+.. figure:: ../_static/imgs/getting_started/resource-discovery-calendar.png
+   :alt: Reservation Calendar showing compute_cascadelake_r reservations at CHI@TACC and CHI@UC
+   :align: center
+
+   Upcoming ``compute_cascadelake_r`` reservations at each site, month view
+
+Step 3: choose a node
+~~~~~~~~~~~~~~~~~~~~~
+
+Below the panel, matching nodes are listed as cards, sorted by soonest
+availability. Click a card to open the node's detail
+panel. The **Node Info** tab shows the node's full specifications, along
+with a chart of its upcoming reservations.
+
+.. figure:: ../_static/imgs/getting_started/resource-discovery-node-info.png
+   :alt: Node Info tab for a compute_cascadelake_r node at CHI@TACC
+   :figwidth: 80 %
+   :align: center
+
+   The Node Info tab for ``c04-18``, a ``compute_cascadelake_r`` node at
+   |CHI@TACC|
+
+Keep this panel open. We'll reserve this node in the next section.
 
 My first reservation: reserving a node
 ---------------------------------------
 
 On Chameleon, you must reserve your resources before you can launch an instance
-on them. Chameleon supports both *on-demand* and *advanced* reservations. We
-will use an on-demand reservation for this guide, but note that you can reserve
-resources in advance, which is often necessary to get access to popular, scarce
-hardware like GPUs.
+on them.
 
-Step 1: access a testbed site
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Step 1: open the lease form from Resource Discovery
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-As mentioned above, different Chameleon sites have different hardware. To log
-in to a Chameleon site from the main Chameleon_ portal page, click on the
-``Experiment`` tab on the nav bar at the top. From the dropdown, select a
-Chameleon site. We will be working with nodes available in either |CHI@UC|
-or |CHI@TACC|, so you can select one of those.
+In the node's detail panel, open the **Reserve Node** tab. Select **Reserve by
+node name**, then the **Horizon** tab, and click **Reserve nodes in Horizon**.
 
-.. figure:: ../_static/imgs/getting_started/experiment-dropdown.png
+.. figure:: ../_static/imgs/getting_started/resource-discovery-reserve-horizon.png
+   :alt: Reserve Node tab with Reserve by node name and Horizon selected
+   :figwidth: 80 %
    :align: center
-   :figclass: screenshot
 
-   Select a site to use.
+   Open the lease form in the Chameleon GUI with the node name pre-filled.
 
-When you access one of the sites, you are first taken to an **overview page**,
-which shows a summary of your resource usage for your current project and site.
-The dashboard will appear as below:
+This opens the **Create Lease** form in the GUI for the node's site, with the
+node already filled in. You may have to log in at this point. Any options beyond the
+node type need to be filled in at this form, including the start and end date for your
+lease.
 
-.. figure:: ../_static/imgs/getting_started/gui_overview.png
-   :alt: The Chameleon Dashboard's resource usage summary
-   :align: center
-   :figclass: screenshot
+.. tip::
+   In Resource Discovery, the **OpenStack CLI** and **python-chi** tabs generate the same reservation
+   as a command you can copy into a terminal or a Jupyter notebook. See our
+   :doc:`companion guide <jupyter-python-chi>` for working with python-chi.
 
-   An overview of your project's current resource usage for the selected site
+Step 2: check your site and project
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Notice that the URL has changed to a specific domain for the testbed site we
-chose. You can also see which site you are currently on by clicking on the
-dropdown next to the Chameleon logo at the top left of the window.
+Each Chameleon site has its own GUI. Notice that the URL now points to the
+node's site (for example, ``chi.tacc.chameleoncloud.org``). The dropdown next
+to the Chameleon logo at the top left of the window shows which site and
+project you are using.
 
 .. figure:: ../_static/imgs/getting_started/change-site-project-menu.png
    :figwidth: 80 %
@@ -176,52 +232,23 @@ dropdown next to the Chameleon logo at the top left of the window.
 
    Dropdown menu to change your project and site without returning to the portal
 
-This section tells you which project you are currently using and which site. By
-clicking on the dropdown menu, you can change to another Chameleon site or
-change to another project.
+Your lease will belong to the project shown here. If it isn't the project you
+want to use, select the right one from the dropdown. If the lease form closes
+when you switch, go back to Resource Discovery and click **Reserve nodes in
+Horizon** again.
 
 .. important::
    Projects will only appear as an option in this menu if they have a current
    active allocation of compute resources.
 
-Step 2: go to the host calendar
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   .. figure:: ../_static/imgs/getting_started/experiment-dropdown.png
+      :align: center
+      :figclass: screenshot
 
-.. figure:: ../_static/imgs/getting_started/lease-table-view.png
-   :figwidth: 100 %
-   :align: center
+      Select a site from the portal's Experiment menu.
 
-.. figure:: ../_static/imgs/getting_started/host-calendar-button.png
-
-From the overview page, select ``Reservations`` in the side navigation bar,
-then click ``Leases``. On the Leases page, click the **Host Calendar** button.
-
-The calendar shows a Gantt chart of node availability. Each row represents an
-individual node. Use the **Node Type** filter at the top to narrow the view to
-your desired hardware — in our case, ``compute_cascadelake_r``.
-
-.. figure:: ../_static/imgs/getting_started/host-calendar-node-type.png
-   :align: center
-
-   Filter the calendar by node type to see which nodes are currently free.
-
-.. attention::
-   Node types available in the filter are restricted to the site you are
-   currently using. If you don't see a node type you expect, make sure you are
-   logged in to the correct site.
-
-Step 3: reserve a node directly from the calendar
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-When you spot an available node (a row with no active reservations blocking
-your desired start time), click on the node name -- ``c07-14`` in the example
-below -- associated with that row. This opens the **Create Lease** dialog with
-the node already pre-selected for you.
-
-.. figure:: ../_static/imgs/getting_started/host-calendar-select-node.png
-   :align: center
-
-   Click a node row to open the Create Lease dialog with that node pre-filled.
+Step 3: fill in the lease form
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Let's go through the lease form.
 
@@ -244,17 +271,18 @@ number of days (maximum 7), and end time.
    :figwidth: 80 %
    :align: center
 
-   The Hosts section with the node pre-selected from the calendar.
+   The Hosts section with the node name pre-filled from Resource Discovery.
 
-Because we clicked a specific node in the calendar, the Hosts section is
-already pre-populated with a resource property filter that matches that exact
-node. You don't need to change anything here.
+Because you opened the form from Resource Discovery, the Hosts section already
+has a resource property filter that matches your node by name (``node_name ==
+<your node>``), and the minimum and maximum number of hosts are both set to 1.
+You don't need to change anything here.
 
 In general, this section lets you filter by any resource property — node type,
 UUID, memory, GPU configuration, and more — to target the hardware you want. If
-you are creating a lease without using the calendar, this is where you would
-specify your node properties (e.g. ``node_type == compute_cascadelake_r``) and
-the number of hosts (minimum and maximum).
+you open the lease form some other way, this is where you would specify your
+node properties (e.g. ``node_type == compute_cascadelake_r``) and the number of
+hosts (minimum and maximum).
 
 **Networks**
 
@@ -303,7 +331,7 @@ your instance details in a form and submit it to the system. Chameleon will
 then automatically configure, build, and launch your instance.
 
 .. note::
-   
+
    Building and launching an instance on bare metal (especially when using beefy
    appliances and images) can take a long time. After creating your instance, **you
    may need to wait for 10 to 20 minutes before the instance will be running**.
@@ -333,7 +361,7 @@ Below, we go through each step of the *Launch Instance* form.
 .. figure:: ../_static/imgs/getting_started/launch-instance-details.png
    :figwidth: 80 %
    :align: center
-   
+
    Enter the main details about your instance, including which reservation to use.
 
 Give your instance a descriptive name (`my-first-instance`) and a short
@@ -347,7 +375,7 @@ launch. The default is one and we have one node so we'll stick with that.
 .. figure:: ../_static/imgs/getting_started/launch-instance-source.png
    :figwidth: 80 %
    :align: center
-   
+
    Select your image source.
 
 In the next section, we can configure a source that we will use for our
@@ -445,7 +473,7 @@ Step 1: associate an IP
 Before you can access your instance, you need to first assign a floating IP
 address - an IP address that is accessible over the public Internet. You can do
 this from the same GUI dashboard where you made your reservation and launched
-your instance. 
+your instance.
 
 .. figure:: ../_static/imgs/getting_started/floating_ip_dashboard.png
 
@@ -536,7 +564,9 @@ you're ready to start running experiments on Chameleon.
   Python library inside a Jupyter Notebook — no GUI required. Prefer the
   command line? See the :doc:`CLI guide <../technical/cli/index>` for
   scripting and automation via the OpenStack client.
-- **Explore more hardware**: Browse `Hardware Discovery`_ and the :doc:`reservations guide
+- **Explore more hardware**: Browse `Resource Discovery`_, including virtual
+  machine flavors and the reservation cart for reserving several resources at
+  once, and read the :doc:`reservations guide
   <../technical/reservations/index>` to learn about advanced reservation
   options.
 - **Browse experiment templates**: Check out `tutorials on Trovi
